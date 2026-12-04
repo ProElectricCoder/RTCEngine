@@ -6,16 +6,29 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+  id-token: write # npm trusted publishing
 concurrency: release
 jobs:
   release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: 22
-      - run: cp engine.js /tmp/check.mjs && node --check /tmp/check.mjs
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: node --check engine.js
       - run: .github/scripts/release.sh
         env:
           GH_TOKEN: ${{ github.token }}
+      - name: Publish to npm
+        run: |
+          name=$(node -p "require('./package.json').name")
+          v=$(node -p "require('./package.json').version")
+          if ! npm view "$name" name >/dev/null 2>&1; then echo "::notice::$name is not on npm yet; the first publish is manual."; exit 0; fi
+          if [ -n "$(npm view "$name@$v" version)" ]; then echo "$v already on npm"; exit 0; fi
+          git checkout -q "v$v" 2>/dev/null || { git fetch -q origin tag "v$v" && git checkout -q "v$v"; }
+          npm publish

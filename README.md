@@ -7,8 +7,10 @@ WebRTC P2P engine in one file, with Firebase or Cloudflare signaling, or no sign
 Download `engine.js` from [Releases](https://github.com/ProElectricCoder/RTCEngine/releases), or pin a version from jsDelivr:
 
 ```js
-import { Peer } from 'https://cdn.jsdelivr.net/gh/ProElectricCoder/RTCEngine@v1.6.1/engine.js';
+import { Peer } from 'https://cdn.jsdelivr.net/gh/ProElectricCoder/RTCEngine@v1.6.2/engine.min.js';
 ```
+
+Both `engine.js` and the minified `engine.min.js` are in every release. RTCEngine runs in browsers only, because it needs WebRTC.
 
 ## Quick start
 
