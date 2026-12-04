@@ -7,7 +7,7 @@ WebRTC P2P engine in one file, with Firebase or Cloudflare signaling, or no sign
 Download `engine.js` from [Releases](https://github.com/ProElectricCoder/RTCEngine/releases), or pin a version from jsDelivr:
 
 ```js
-import { Peer } from 'https://cdn.jsdelivr.net/gh/ProElectricCoder/RTCEngine@v1.6.0/engine.js';
+import { Peer } from 'https://cdn.jsdelivr.net/gh/ProElectricCoder/RTCEngine@v1.6.1/engine.js';
 ```
 
 ## Quick start
@@ -59,8 +59,7 @@ The server relays each message to the other sockets in the same room.
 
 ## Known limitations
 
-- Typed arrays such as `Uint8Array` arrive as plain objects. Send an `ArrayBuffer`.
-- Strings that look like JSON (`"123"`, `"true"`, `"null"`) arrive parsed.
+- Typed arrays and `Blob`s arrive as `ArrayBuffer`.
 - Objects with `type: "__ping"` or `"__pong"`, or (with `Peer`) a string `__peer` field, are reserved.
 - No large message chunking and no media call API.
 - The built-in TURN fallback is a shared public relay. Use your own for production (`localStorage` key `pec_ice_servers`).
