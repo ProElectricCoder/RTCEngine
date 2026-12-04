@@ -1,0 +1,32 @@
+name: Sync to website
+on:
+  push:
+    branches: [main]
+    paths: [engine.js]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    env:
+      HAS_TOKEN: ${{ secrets.SYNC_TOKEN != '' }}
+    steps:
+      - if: env.HAS_TOKEN != 'true'
+        run: echo "::warning::SYNC_TOKEN secret is not set, so nothing was synced. See the README."
+      - if: env.HAS_TOKEN == 'true'
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+          path: engine
+      - if: env.HAS_TOKEN == 'true'
+        uses: actions/checkout@v4
+        with:
+          repository: ProElectricCoder/proelectriccoder.github.io
+          token: ${{ secrets.SYNC_TOKEN }}
+          fetch-depth: 0
+          path: site
+      - if: env.HAS_TOKEN == 'true'
+        run: engine/.github/scripts/sync.sh engine engine.js site Projects/Chat/engine.js
