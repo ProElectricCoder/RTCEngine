@@ -8,12 +8,24 @@
     ".": "./engine.js",
     "./min": "./engine.min.js"
   },
-  "files": ["engine.js", "engine.min.js"],
+  "files": [
+    "engine.js",
+    "engine.min.js"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/ProElectricCoder/RTCEngine.git"
   },
   "homepage": "https://proelectriccoder.pages.dev/Projects/Chat/",
-  "keywords": ["webrtc", "p2p", "datachannel", "signaling", "firebase", "cloudflare"],
-  "publishConfig": { "access": "public" }
+  "keywords": [
+    "webrtc",
+    "p2p",
+    "datachannel",
+    "signaling",
+    "firebase",
+    "cloudflare"
+  ],
+  "publishConfig": {
+    "access": "public"
+  }
 }
