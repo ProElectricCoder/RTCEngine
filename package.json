@@ -1,0 +1,8 @@
+{
+  "name": "rtcengine",
+  "private": true,
+  "description": "WebRTC P2P engine with Firebase, Cloudflare or manual signaling",
+  "license": "MIT",
+  "type": "module",
+  "exports": "./engine.js"
+}
