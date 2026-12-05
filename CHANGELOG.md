@@ -28,4 +28,4 @@ STUN + free TURN fallback (getIceConfig), route detection direct vs TURN relay (
 
 ## v1.3.0
 
-Heartbeat (fixes stuck Connected state), Smart relay targeting 
+Heartbeat (fixes stuck Connected state), Smart relay targeting
