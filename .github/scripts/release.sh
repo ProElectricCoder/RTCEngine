@@ -12,8 +12,9 @@ if gh release view "v$v" >/dev/null 2>&1; then echo "v$v already released"; exit
 npx -y esbuild@0.25.0 engine.js --minify --format=esm --outfile=engine.min.js \
 	"--banner:js=/*! RTCEngine v$v | MIT License | Copyright (c) 2026 CodeQuasar */"
 node --check engine.min.js
+python3 .github/scripts/changelog.py
 npm version "$v" --no-git-tag-version --allow-same-version >/dev/null
-git add engine.min.js package.json
+git add engine.min.js package.json CHANGELOG.md
 if ! git diff --cached --quiet; then
 	git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Build v$v"
 	git push
