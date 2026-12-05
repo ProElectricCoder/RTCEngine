@@ -15,7 +15,7 @@ import { Peer } from '@proelectriccoder/rtcengine';       // or '@proelectriccod
 Without npm, download `engine.js` from [Releases](https://github.com/ProElectricCoder/RTCEngine/releases), or pin a version from jsDelivr:
 
 ```js
-import { Peer } from 'https://cdn.jsdelivr.net/gh/ProElectricCoder/RTCEngine@v1.6.2/engine.min.js';
+import { Peer } from 'https://cdn.jsdelivr.net/gh/ProElectricCoder/RTCEngine@v1.7.0/engine.min.js';
 ```
 
 Both `engine.js` and the minified `engine.min.js` are in every release. RTCEngine runs in browsers only, because it needs WebRTC.
@@ -38,11 +38,19 @@ guest.send({ hello: 'world' });
 With Firestore signaling instead: `Peer.host('room-1', { signaling: 'firebase', db: firebase.firestore() })`.
 Load the Firebase compat SDK first, so that the global `firebase` exists.
 
+## Your own STUN/TURN servers
+
+```js
+await Peer.host('room-1', { ...opts, iceServers: [{ urls: 'turn:turn.example.com:3478', username: 'u', credential: 'p' }] });
+```
+
+The engines accept the same `iceServers` option. TypeScript types are included.
+
 ## What is in it
 
 | Export | Use |
 |---|---|
-| `Peer`, `Connection` | Simple API: host or join, reconnect, send queue (100 messages), events |
+| `Peer`, `Connection` | Simple API: host or join, reconnect, send queue (100 messages, then `'queue-full'`), events |
 | `ChatEngine` | Firestore signaling |
 | `CloudflareWSEngine` | WebSocket signaling |
 | `DirectEngine` | Manual copy and paste of offer and answer |
@@ -72,4 +80,4 @@ The server relays each message to the other sockets in the same room.
 - Typed arrays and `Blob`s arrive as `ArrayBuffer`.
 - Objects with `type: "__ping"` or `"__pong"`, or (with `Peer`) a string `__peer` field, are reserved.
 - No large message chunking and no media call API.
-- The built-in TURN fallback is a shared public relay. Use your own for production (`localStorage` key `pec_ice_servers`).
+- The built-in TURN fallback is a shared public relay. Use your own for production (`iceServers` option).

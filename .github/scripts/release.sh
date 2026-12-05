@@ -18,4 +18,4 @@ if ! git diff --cached --quiet; then
 	git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Build v$v"
 	git push
 fi
-gh release create "v$v" engine.js engine.min.js LICENSE --target "$(git rev-parse HEAD)" --title "v$v" --notes "$notes"
+gh release create "v$v" engine.js engine.min.js engine.d.ts LICENSE --target "$(git rev-parse HEAD)" --title "v$v" --notes "$notes"

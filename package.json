@@ -1,16 +1,23 @@
 {
   "name": "@proelectriccoder/rtcengine",
-  "version": "1.6.2",
+  "version": "1.7.0",
   "description": "WebRTC P2P engine for browsers with Firebase, Cloudflare or manual signaling",
   "license": "MIT",
   "type": "module",
   "exports": {
-    ".": "./engine.js",
-    "./min": "./engine.min.js"
+    ".": {
+      "types": "./engine.d.ts",
+      "default": "./engine.js"
+    },
+    "./min": {
+      "types": "./engine.d.ts",
+      "default": "./engine.min.js"
+    }
   },
   "files": [
     "engine.js",
-    "engine.min.js"
+    "engine.min.js",
+    "engine.d.ts"
   ],
   "repository": {
     "type": "git",
@@ -27,5 +34,6 @@
   ],
   "publishConfig": {
     "access": "public"
-  }
+  },
+  "types": "./engine.d.ts"
 }
