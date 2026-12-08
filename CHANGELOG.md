@@ -2,6 +2,10 @@
 
 All released changes to RTCEngine, newest first.
 
+## v1.7.1
+
+app data can no longer be swallowed as a heartbeat or control frame: messages that merely look like internal frames are delivered to onMessage; engine.min.js rebuilt
+
 ## v1.7.0
 
 iceServers option on every engine and Peer (tried before the built-in servers); Connection and Peer emit 'queue-full' when a message is dropped because the 100-message send queue is full; TypeScript types

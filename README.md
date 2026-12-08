@@ -15,7 +15,7 @@ import { Peer } from '@proelectriccoder/rtcengine';       // or '@proelectriccod
 Without npm, download `engine.js` from [Releases](https://github.com/ProElectricCoder/RTCEngine/releases), or pin a version from jsDelivr:
 
 ```js
-import { Peer } from 'https://cdn.jsdelivr.net/gh/ProElectricCoder/RTCEngine@v1.7.0/engine.min.js';
+import { Peer } from 'https://cdn.jsdelivr.net/gh/ProElectricCoder/RTCEngine@v1.7.1/engine.min.js';
 ```
 
 Both `engine.js` and the minified `engine.min.js` are in every release. RTCEngine runs in browsers only, because it needs WebRTC.
