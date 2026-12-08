@@ -2,6 +2,10 @@
 
 All released changes to RTCEngine, newest first.
 
+## v1.8.0
+
+relay hosts (relay: true) stamp every forwarded object with the sender's connection id as `_src` and drop any `_src` a member sent itself, so receivers can tell who a relayed message really came from; engine.min.js rebuilt
+
 ## v1.7.1
 
 app data can no longer be swallowed as a heartbeat or control frame: messages that merely look like internal frames are delivered to onMessage; engine.min.js rebuilt

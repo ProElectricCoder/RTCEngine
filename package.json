@@ -1,6 +1,6 @@
 {
   "name": "@proelectriccoder/rtcengine",
-  "version": "1.7.1",
+  "version": "1.8.0",
   "description": "WebRTC P2P engine for browsers with Firebase, Cloudflare or manual signaling",
   "license": "MIT",
   "type": "module",
