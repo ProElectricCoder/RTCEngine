@@ -75,6 +75,10 @@ The server relays each message to the other sockets in the same room.
 
 [`server/[roomId].js`](server/%5BroomId%5D.js) is an example Cloudflare Pages Function that checks the token. Set `FIREBASE_PROJECT_ID`, install `jose`, and bind a Durable Object as `ROOM_DO`. **The Durable Object that relays the messages is not included**, so you need to write it using the table above.
 
+## Use with Claude
+
+[`skills/rtcengine/SKILL.md`](skills/rtcengine/SKILL.md) is a skill that teaches Claude to build websites with RTCEngine: choosing signaling, the host/guest design, and the common pitfalls. Copy the `skills/rtcengine` folder into your skills directory (for Claude Code, `~/.claude/skills/` or `.claude/skills/` in your project), or add it where your Claude app manages skills.
+
 ## Known limitations
 
 - Typed arrays and `Blob`s arrive as `ArrayBuffer`.
